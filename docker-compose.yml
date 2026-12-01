@@ -1,0 +1,30 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: pulslog-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_PATH=/data/telemetry.db
+      - ENABLE_GENERATOR=true
+      - GENERATOR_INTERVAL_SECONDS=5
+      - SEED_EVENTS_COUNT=5000
+    volumes:
+      - sqlite_data:/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: pulslog-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  sqlite_data:

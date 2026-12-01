@@ -1,0 +1,6 @@
+{
+  "name": "PulsLog — Analizator logów i metryk wydajności",
+  "description": "System observability do zbierania zdarzeń HTTP, agregacji w kubełkach czasowych, detekcji anomalii oraz wizualizacji szeregów czasowych na żywo przez SSE.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
