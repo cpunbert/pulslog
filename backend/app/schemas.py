@@ -27,7 +27,10 @@ class EventIn(BaseModel):
     @field_validator("method")
     @classmethod
     def uppercase_method(cls, value: str) -> str:
-        return value.strip().upper()
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("Pole nie może być puste")
+        return cleaned.upper()
 
     @field_validator("service", "endpoint", "trace_id")
     @classmethod

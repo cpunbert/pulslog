@@ -43,3 +43,31 @@ Serwer deweloperski Vite działa na `http://localhost:3000` i automatycznie prze
 cd backend
 python load_generator.py --url http://127.0.0.1:8000/api/events --interval 3 --batch-size 15
 ```
+
+## Testy
+
+### Backend (pytest)
+
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+pytest
+```
+
+Testy używają tymczasowej bazy SQLite, wyłączają generator w tle i nie dotykają
+`data/telemetry.db`. Obejmują walidację schematów, warstwę SQLite, analitykę Pandas
+(percentyle, kubełki, detekcję anomalii), kontrakt API oraz strumień SSE.
+
+### Frontend (Vitest + Testing Library)
+
+```bash
+npm install
+npm test          # jednorazowy przebieg
+npm run test:watch
+npm run lint      # tsc --noEmit
+```
+
+Testy obejmują klienta API, store Zustań, symulator ruchu, formatowanie oraz
+komponenty logów, alertów, KPI i rankingu endpointów.
